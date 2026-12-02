@@ -1,5 +1,4 @@
 # Runs on every pull request: the checks a change must pass before merging.
-# Later commits add steps here as they arrive (e.g. unit tests).
 name: CI
 
 on:
@@ -34,6 +33,9 @@ jobs:
 
       - name: Validate content JSON
         run: npm run validate:content
+
+      - name: Unit tests
+        run: npm test
 
       - name: Typecheck and build
         run: npm run build
