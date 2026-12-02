@@ -6,6 +6,8 @@ A free, open-source, local-first study companion for JEE aspirants, built around
 
 No accounts, no backend, no tracking. Your data stays on your phone.
 
+**Live:** https://praxis-shaurya.github.io/abhyas/
+
 > 🚧 Early development: v0.1 is being built. Full README (screenshots, install and deploy steps) coming with the v0.1 release.
 
 ## Roadmap
