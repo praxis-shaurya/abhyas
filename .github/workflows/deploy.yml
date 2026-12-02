@@ -36,6 +36,9 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Validate content JSON
+        run: npm run validate:content
+
       - name: Typecheck and build
         run: npm run build
 

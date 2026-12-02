@@ -1,0 +1,179 @@
+{
+  "$schema": "../schemas/syllabus.schema.json",
+  "schemaVersion": 1,
+  "syllabusVersion": "2026.1",
+  "sources": [
+    {
+      "exam": "main",
+      "title": "JEE (Main) syllabus, National Testing Agency",
+      "url": "https://jeemain.nta.nic.in/"
+    },
+    {
+      "exam": "advanced",
+      "title": "JEE (Advanced) syllabus, IITs",
+      "url": "https://jeeadv.ac.in/"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "phy",
+      "name": "Physics",
+      "chapters": [
+        {
+          "id": "phy-units",
+          "name": "Units and Measurements",
+          "topics": [
+            {
+              "id": "phy-units-si",
+              "name": "Units, systems of units and SI units",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-units-least-count",
+              "name": "Least count and significant figures",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-units-errors",
+              "name": "Errors in measurement",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-units-dimensions",
+              "name": "Dimensions and dimensional analysis",
+              "exams": ["main", "advanced"]
+            }
+          ]
+        },
+        {
+          "id": "phy-kinematics",
+          "name": "Kinematics",
+          "topics": [
+            {
+              "id": "phy-kinematics-straight-line",
+              "name": "Motion in a straight line: speed, velocity, acceleration",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-kinematics-graphs",
+              "name": "Position–time and velocity–time graphs",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-kinematics-uniform-accel",
+              "name": "Equations of uniformly accelerated motion",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-kinematics-vectors",
+              "name": "Scalars and vectors: addition, resolution, scalar and vector products",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-kinematics-relative-velocity",
+              "name": "Relative velocity",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-kinematics-projectile",
+              "name": "Projectile motion",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-kinematics-circular",
+              "name": "Uniform circular motion",
+              "exams": ["main", "advanced"]
+            }
+          ]
+        },
+        {
+          "id": "phy-nlm",
+          "name": "Laws of Motion",
+          "topics": [
+            {
+              "id": "phy-nlm-newtons-laws",
+              "name": "Force, inertia and Newton's three laws",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-nlm-momentum",
+              "name": "Momentum, impulse and conservation of linear momentum",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-nlm-equilibrium",
+              "name": "Equilibrium of concurrent forces",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-nlm-pseudo-force",
+              "name": "Inertial and accelerated frames, pseudo forces",
+              "exams": ["advanced"]
+            },
+            {
+              "id": "phy-nlm-friction",
+              "name": "Static and kinetic friction, laws of friction",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-nlm-rolling-friction",
+              "name": "Rolling friction",
+              "exams": ["main"]
+            },
+            {
+              "id": "phy-nlm-circular-dynamics",
+              "name": "Dynamics of circular motion: centripetal force, level and banked roads",
+              "exams": ["main", "advanced"]
+            }
+          ]
+        },
+        {
+          "id": "phy-wep",
+          "name": "Work, Energy and Power",
+          "topics": [
+            {
+              "id": "phy-wep-work",
+              "name": "Work done by constant and variable forces",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-wep-work-energy-theorem",
+              "name": "Kinetic energy and the work–energy theorem",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-wep-potential-energy",
+              "name": "Potential energy, including spring potential energy",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-wep-conservative-forces",
+              "name": "Conservative and non-conservative forces",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-wep-conservation",
+              "name": "Conservation of mechanical energy",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-wep-power",
+              "name": "Power",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-wep-vertical-circle",
+              "name": "Motion in a vertical circle",
+              "exams": ["main", "advanced"]
+            },
+            {
+              "id": "phy-wep-collisions",
+              "name": "Elastic and inelastic collisions in one and two dimensions",
+              "exams": ["main", "advanced"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

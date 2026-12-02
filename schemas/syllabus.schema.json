@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Abhyas syllabus",
+  "description": "JEE syllabus as a subject → chapter → topic tree. IDs are permanent: user data (topic progress, mistakes) references them, so never rename or reuse an ID. Change `name` instead.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "syllabusVersion", "sources", "subjects"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path to this schema, so editors can autocomplete and validate."
+    },
+    "schemaVersion": {
+      "const": 1,
+      "description": "Version of this file's shape. Bumped only when the structure changes."
+    },
+    "syllabusVersion": {
+      "type": "string",
+      "pattern": "^[0-9]{4}\\.[0-9]+$",
+      "description": "Content version, e.g. 2026.1. Bump the number after the dot whenever topics are added or changed."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Official documents this content was taken from.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["exam", "title", "url"],
+        "properties": {
+          "exam": { "$ref": "#/$defs/exam" },
+          "title": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    },
+    "subjects": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/subject" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64,
+      "description": "Lowercase kebab-case. Chapter and topic IDs start with their subject ID, e.g. phy-kinematics-projectile."
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "exam": { "enum": ["main", "advanced"] },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "chapters"],
+      "properties": {
+        "id": { "enum": ["phy", "chem", "math"] },
+        "name": { "$ref": "#/$defs/name" },
+        "chapters": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/chapter" }
+        }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "topics"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "topics": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/topic" }
+        }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "exams"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/name" },
+        "exams": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/exam" },
+          "description": "Which exam syllabi list this topic. JEE Main and Advanced differ."
+        }
+      }
+    }
+  }
+}
