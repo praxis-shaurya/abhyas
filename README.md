@@ -27,6 +27,12 @@ npm install
 npm run dev
 ```
 
+## Deploy
+
+Every push to `main` builds the app and publishes it to GitHub Pages via [`deploy.yml`](.github/workflows/deploy.yml). Pull requests run formatting, typecheck and build checks via [`ci.yml`](.github/workflows/ci.yml).
+
+One-time setup for a fork: **Settings → Pages → Build and deployment → Source: GitHub Actions**. If your repo isn't named `abhyas`, change `base` in [`vite.config.ts`](vite.config.ts) to `/<your-repo-name>/`.
+
 ## License
 
 [MIT](LICENSE) © 2026 Shaurya
