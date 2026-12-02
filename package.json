@@ -20,6 +20,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "dexie": "4.4.7",
     "preact": "11.2.0"
   },
   "devDependencies": {
