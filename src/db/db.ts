@@ -1,6 +1,7 @@
 import { Dexie, type EntityTable } from 'dexie';
 import type { TopicStatus } from '../domain/syllabus';
 import type { SessionRecord } from '../domain/timer';
+import type { Mistake } from '../domain/mistakes';
 
 export interface TopicProgressRecord {
   topicId: string;
@@ -29,6 +30,7 @@ export const db = new Dexie('abhyas') as Dexie & {
   topicProgress: EntityTable<TopicProgressRecord, 'topicId'>;
   sessions: EntityTable<SessionRow, 'id'>;
   kv: EntityTable<KvRow, 'key'>;
+  mistakes: EntityTable<Mistake, 'id'>;
 };
 
 db.version(1).stores({
@@ -39,4 +41,10 @@ db.version(1).stores({
 db.version(2).stores({
   sessions: 'id, startedAt',
   kv: 'key',
+});
+
+// v3: mistake notebook. `*topicIds` is a multi-entry index: a mistake tagged
+// with 3 topics can be found by any one of them (needed for v0.4 analytics).
+db.version(3).stores({
+  mistakes: 'id, createdAt, status, errorType, *topicIds',
 });

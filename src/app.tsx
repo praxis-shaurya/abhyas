@@ -1,14 +1,23 @@
+import { MistakesScreen } from './ui/screens/MistakesScreen';
 import { SyllabusScreen } from './ui/screens/SyllabusScreen';
 import { TimerScreen } from './ui/screens/TimerScreen';
 import { useHashRoute, type Route } from './ui/hooks/useHashRoute';
 
 const NAV: { route: Route; label: string }[] = [
   { route: 'syllabus', label: 'Syllabus' },
+  { route: 'mistakes', label: 'Mistakes' },
   { route: 'timer', label: 'Timer' },
 ];
 
+const SCREENS: Record<Route, () => preact.JSX.Element> = {
+  syllabus: SyllabusScreen,
+  mistakes: MistakesScreen,
+  timer: TimerScreen,
+};
+
 export function App() {
   const route = useHashRoute();
+  const Screen = SCREENS[route];
 
   return (
     <>
@@ -16,7 +25,7 @@ export function App() {
         <header class="app-header">
           <h1>Abhyas</h1>
         </header>
-        {route === 'timer' ? <TimerScreen /> : <SyllabusScreen />}
+        <Screen />
       </main>
 
       {/* Bottom bar: on a phone, the thumb reaches the bottom, not the top. */}

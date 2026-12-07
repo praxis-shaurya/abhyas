@@ -4,7 +4,7 @@ import { useEffect, useState } from 'preact/hooks';
 // send unknown paths to index.html, so /abhyas/timer would 404 on refresh.
 // The part after # never reaches the server, so every route always loads.
 
-export const ROUTES = ['syllabus', 'timer'] as const;
+export const ROUTES = ['syllabus', 'mistakes', 'timer'] as const;
 export type Route = (typeof ROUTES)[number];
 
 function readRoute(): Route {
