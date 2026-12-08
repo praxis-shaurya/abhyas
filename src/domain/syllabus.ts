@@ -50,6 +50,14 @@ const STATUS_WEIGHT: Record<TopicStatus, number> = {
   confident: 1,
 };
 
+/** One saved topic status, as stored and as written to backups. */
+export interface TopicProgress {
+  topicId: string;
+  status: TopicStatus;
+  /** Epoch milliseconds (UTC). */
+  updatedAt: number;
+}
+
 /** topicId → status. Topics missing from the map count as not started. */
 export type StatusMap = ReadonlyMap<string, TopicStatus>;
 

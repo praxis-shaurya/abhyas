@@ -40,3 +40,12 @@ export async function getKeepAwake(): Promise<boolean> {
 export function setKeepAwake(on: boolean): Promise<void> {
   return set('keepAwake', on);
 }
+
+/** When the user last exported a backup, to remind them if it's been a while. */
+export async function getLastExportAt(): Promise<number | null> {
+  return (await get<number>('lastExportAt')) ?? null;
+}
+
+export function setLastExportAt(ts: number): Promise<void> {
+  return set('lastExportAt', ts);
+}

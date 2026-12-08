@@ -67,6 +67,11 @@ export interface SessionRecord {
   completed: boolean;
 }
 
+/** A session once saved to the log. `id` is a random UUID so backups can merge safely. */
+export interface LoggedSession extends SessionRecord {
+  id: string;
+}
+
 export const INITIAL_TIMER_STATE: TimerState = { status: 'idle', phase: 'focus', focusCount: 0 };
 
 const MINUTE_MS = 60_000;

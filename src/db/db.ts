@@ -1,19 +1,12 @@
 import { Dexie, type EntityTable } from 'dexie';
-import type { TopicStatus } from '../domain/syllabus';
-import type { SessionRecord } from '../domain/timer';
+import type { TopicProgress } from '../domain/syllabus';
+import type { LoggedSession } from '../domain/timer';
 import type { Mistake } from '../domain/mistakes';
 
-export interface TopicProgressRecord {
-  topicId: string;
-  status: TopicStatus;
-  /** Epoch milliseconds (UTC). */
-  updatedAt: number;
-}
-
-/** A timer session in the log. `id` is a random UUID so backups can merge safely. */
-export interface SessionRow extends SessionRecord {
-  id: string;
-}
+// Row types are defined in domain/ (the backup format needs them too) and
+// given table-flavoured names here.
+export type TopicProgressRecord = TopicProgress;
+export type SessionRow = LoggedSession;
 
 /** Small app-wide values (timer settings, the running timer) stored by key. */
 export interface KvRow {

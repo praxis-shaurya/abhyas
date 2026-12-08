@@ -1,4 +1,5 @@
 import { MistakesScreen } from './ui/screens/MistakesScreen';
+import { SettingsScreen } from './ui/screens/SettingsScreen';
 import { SyllabusScreen } from './ui/screens/SyllabusScreen';
 import { TimerScreen } from './ui/screens/TimerScreen';
 import { useHashRoute, type Route } from './ui/hooks/useHashRoute';
@@ -7,12 +8,14 @@ const NAV: { route: Route; label: string }[] = [
   { route: 'syllabus', label: 'Syllabus' },
   { route: 'mistakes', label: 'Mistakes' },
   { route: 'timer', label: 'Timer' },
+  { route: 'settings', label: 'Settings' },
 ];
 
 const SCREENS: Record<Route, () => preact.JSX.Element> = {
   syllabus: SyllabusScreen,
   mistakes: MistakesScreen,
   timer: TimerScreen,
+  settings: SettingsScreen,
 };
 
 export function App() {
