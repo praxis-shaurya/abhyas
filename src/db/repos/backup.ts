@@ -19,6 +19,18 @@ export function readAllData(): Promise<BackupData> {
   });
 }
 
+/** Wipes everything this app stored in the database, as if freshly installed. */
+export function deleteAllData(): Promise<void> {
+  return db.transaction('rw', [db.topicProgress, db.sessions, db.mistakes, db.kv], async () => {
+    await Promise.all([
+      db.topicProgress.clear(),
+      db.sessions.clear(),
+      db.mistakes.clear(),
+      db.kv.clear(),
+    ]);
+  });
+}
+
 /**
  * Replaces ALL data on this device with the backup's. One transaction: if
  * anything fails halfway, IndexedDB rolls back and the old data stays.

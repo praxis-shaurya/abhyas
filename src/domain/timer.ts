@@ -27,6 +27,49 @@ export const DEFAULT_TIMER_SETTINGS: TimerSettings = {
   longBreakEvery: 4,
 };
 
+/** Allowed range for each setting, in whole numbers. Shown in the form too. */
+export const TIMER_LIMITS: Record<keyof TimerSettings, { min: number; max: number }> = {
+  focusMin: { min: 1, max: 180 },
+  shortBreakMin: { min: 1, max: 60 },
+  longBreakMin: { min: 1, max: 120 },
+  longBreakEvery: { min: 1, max: 12 },
+};
+
+export type TimerSettingsForm = Record<keyof TimerSettings, string>;
+
+/**
+ * Checks what the user typed. Returns the settings, or an error message per
+ * field that's not a whole number in range.
+ */
+export function parseTimerSettings(
+  form: TimerSettingsForm,
+):
+  | { ok: true; settings: TimerSettings }
+  | { ok: false; errors: Partial<Record<keyof TimerSettings, string>> } {
+  const settings = { ...DEFAULT_TIMER_SETTINGS };
+  const errors: Partial<Record<keyof TimerSettings, string>> = {};
+  for (const key of Object.keys(TIMER_LIMITS) as (keyof TimerSettings)[]) {
+    const { min, max } = TIMER_LIMITS[key];
+    const text = form[key].trim();
+    const n = Number(text);
+    if (text === '' || !Number.isInteger(n) || n < min || n > max) {
+      errors[key] = `Enter a whole number from ${min} to ${max}.`;
+    } else {
+      settings[key] = n;
+    }
+  }
+  return Object.keys(errors).length === 0 ? { ok: true, settings } : { ok: false, errors };
+}
+
+export function timerSettingsToForm(s: TimerSettings): TimerSettingsForm {
+  return {
+    focusMin: String(s.focusMin),
+    shortBreakMin: String(s.shortBreakMin),
+    longBreakMin: String(s.longBreakMin),
+    longBreakEvery: String(s.longBreakEvery),
+  };
+}
+
 /**
  * `focusCount` = focus phases completed so far; decides when the long break
  * comes. `topicId` = syllabus topic being studied, or null.

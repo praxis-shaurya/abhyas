@@ -9,11 +9,13 @@ import {
   finish,
   isDone,
   nextPhase,
+  parseTimerSettings,
   pause,
   remainingMs,
   resume,
   start,
   stop,
+  timerSettingsToForm,
   type TimerState,
 } from './timer';
 
@@ -192,5 +194,37 @@ describe('stop', () => {
 
   it('does nothing when idle', () => {
     expect(stop(INITIAL_TIMER_STATE, T0, S)).toEqual({ state: INITIAL_TIMER_STATE, session: null });
+  });
+});
+
+describe('timer settings form', () => {
+  const form = { focusMin: '50', shortBreakMin: '10', longBreakMin: '20', longBreakEvery: '3' };
+
+  it('accepts whole numbers in range', () => {
+    expect(parseTimerSettings(form)).toEqual({
+      ok: true,
+      settings: { focusMin: 50, shortBreakMin: 10, longBreakMin: 20, longBreakEvery: 3 },
+    });
+  });
+
+  it('rejects blanks, decimals, zero and too-large values, per field', () => {
+    const result = parseTimerSettings({
+      focusMin: '',
+      shortBreakMin: '2.5',
+      longBreakMin: '0',
+      longBreakEvery: '13',
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(Object.keys(result.errors).sort()).toEqual([
+      'focusMin',
+      'longBreakEvery',
+      'longBreakMin',
+      'shortBreakMin',
+    ]);
+  });
+
+  it('round-trips through the form', () => {
+    expect(parseTimerSettings(timerSettingsToForm(S))).toEqual({ ok: true, settings: S });
   });
 });

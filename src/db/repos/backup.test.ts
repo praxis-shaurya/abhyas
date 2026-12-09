@@ -3,7 +3,7 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '../db';
-import { readAllData, replaceAllData } from './backup';
+import { deleteAllData, readAllData, replaceAllData } from './backup';
 import { buildBackup, parseBackup } from '../../domain/backup';
 import { createMistake } from '../../domain/mistakes';
 import { saveTimerState, setLastExportAt } from './kv';
@@ -78,5 +78,19 @@ describe('backup through the real database', () => {
       }),
     ).rejects.toThrow();
     expect((await db.mistakes.toArray()).map((m) => m.id)).toEqual(['keep-me']);
+  });
+
+  it('delete all data leaves every table empty', async () => {
+    await db.mistakes.add(mistake);
+    await db.topicProgress.add({ topicId: 'phy-units-si', status: 'revised', updatedAt: T0 });
+    await saveTimerState(start(INITIAL_TIMER_STATE, T0, DEFAULT_TIMER_SETTINGS));
+    await setLastExportAt(T0);
+
+    await deleteAllData();
+
+    expect(await db.mistakes.count()).toBe(0);
+    expect(await db.topicProgress.count()).toBe(0);
+    expect(await db.sessions.count()).toBe(0);
+    expect(await db.kv.count()).toBe(0);
   });
 });

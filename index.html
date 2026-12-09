@@ -7,6 +7,13 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
     <title>Abhyas</title>
+    <!-- Apply a saved light/dark choice before anything is drawn (see src/ui/lib/theme.ts). -->
+    <script>
+      try {
+        var t = localStorage.getItem('abhyas-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

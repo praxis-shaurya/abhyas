@@ -1,6 +1,10 @@
 import { render } from 'preact';
 import { App } from './app';
+import { applyTheme, getTheme } from './ui/lib/theme';
 import './styles/base.css';
+
+// index.html already set data-theme; this also fixes the top-bar colour.
+applyTheme(getTheme());
 
 const root = document.getElementById('app');
 if (!root) throw new Error('#app element missing from index.html');

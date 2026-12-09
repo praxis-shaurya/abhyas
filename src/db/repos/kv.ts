@@ -33,6 +33,10 @@ export async function getTimerSettings(): Promise<TimerSettings> {
   return { ...DEFAULT_TIMER_SETTINGS, ...(await get<Partial<TimerSettings>>('timerSettings')) };
 }
 
+export function setTimerSettings(settings: TimerSettings): Promise<void> {
+  return set('timerSettings', settings);
+}
+
 export async function getKeepAwake(): Promise<boolean> {
   return (await get<boolean>('keepAwake')) ?? false;
 }
