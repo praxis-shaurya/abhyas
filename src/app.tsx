@@ -2,6 +2,7 @@ import { MistakesScreen } from './ui/screens/MistakesScreen';
 import { SettingsScreen } from './ui/screens/SettingsScreen';
 import { SyllabusScreen } from './ui/screens/SyllabusScreen';
 import { TimerScreen } from './ui/screens/TimerScreen';
+import { UpdatePrompt } from './ui/components/UpdatePrompt';
 import { useHashRoute, type Route } from './ui/hooks/useHashRoute';
 
 const NAV: { route: Route; label: string }[] = [
@@ -30,6 +31,8 @@ export function App() {
         </header>
         <Screen />
       </main>
+
+      <UpdatePrompt />
 
       {/* Bottom bar: on a phone, the thumb reaches the bottom, not the top. */}
       <nav class="bottom-nav" aria-label="Main">
