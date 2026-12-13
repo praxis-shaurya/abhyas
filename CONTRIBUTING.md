@@ -34,6 +34,7 @@ The syllabus lives in [`data/syllabus.json`](data/syllabus.json), described by [
 
 ### Shape
 
+<!-- prettier-ignore -->
 ```jsonc
 {
   "$schema": "../schemas/syllabus.schema.json",
@@ -44,8 +45,8 @@ The syllabus lives in [`data/syllabus.json`](data/syllabus.json), described by [
     {
       "exam": "main",
       "title": "JEE (Main) syllabus, National Testing Agency",
-      "url": "https://jeemain.nta.nic.in/",
-    },
+      "url": "https://jeemain.nta.nic.in/"
+    }
   ],
   "subjects": [
     {
@@ -59,13 +60,13 @@ The syllabus lives in [`data/syllabus.json`](data/syllabus.json), described by [
             {
               "id": "phy-kinematics-projectile",
               "name": "Projectile motion",
-              "exams": ["main", "advanced"], // which syllabi list it
-            },
-          ],
-        },
-      ],
-    },
-  ],
+              "exams": ["main", "advanced"] // which syllabi list it
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
 ```
 
