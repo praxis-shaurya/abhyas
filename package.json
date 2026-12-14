@@ -1,7 +1,7 @@
 {
   "name": "abhyas",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Local-first study companion for JEE aspirants, built around a closed mistake-learning loop.",
   "license": "MIT",
   "type": "module",
